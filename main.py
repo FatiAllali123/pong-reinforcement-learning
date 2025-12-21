@@ -429,7 +429,7 @@ def main_menu():
             '2': 'agent_rl_vs_human.pkl',
             '3': 'agent1_rl_vs_rl.pkl'
         }
-        
+
         if agent_choice in agent_files:
             demo_trained_agent(agent_files[agent_choice], episodes=10)
     
