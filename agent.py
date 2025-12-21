@@ -81,7 +81,7 @@ class QLearningAgent:
         Choisit l'action avec la plus haute valeur Q (action gourmande/greedy)
         C'est la "meilleure" action selon ce que l'agent a appris
         """
-        # S'assurer que l'état existe dans la table Q
+        # est que l'état existe dans la table Q
         if state not in self.q_table:
             self.q_table[state] = {a: 0.0 for a in self.actions}
         
@@ -89,7 +89,7 @@ class QLearningAgent:
         q_values = self.q_table[state]
         max_q = max(q_values.values())
         
-        # Si plusieurs actions ont la même valeur max, en choisir une au hasard
+        # Si plusieurs actions ont la même valeur max, en choisit une au hasard
         best_actions = [action for action, q in q_values.items() if q == max_q]
         
         return random.choice(best_actions)
@@ -221,4 +221,4 @@ class QLearningAgent2(QLearningAgent):
     """
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Peut avoir des paramètres différents si nécessaire
+        
